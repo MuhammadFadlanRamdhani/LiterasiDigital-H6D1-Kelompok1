@@ -131,7 +131,7 @@ const registrationForm = document.querySelector('#registration-form');
 if (registrationForm) {
   registrationForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    document.querySelector('#form-message').textContent = '[ISI PESAN BERHASIL PENDAFTARAN]';
+    document.querySelector('#form-message').textContent = 'Terima kasih, formulir pendaftaran Anda telah terkirim. Tim PPDB MAK Didaw akan segera menghubungi Anda.';
     registrationForm.reset();
   });
 }
