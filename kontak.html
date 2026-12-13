@@ -8,13 +8,12 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/page-transitions.css">
-  <link rel="stylesheet" href="css/page-transitions.css">
 </head>
 
 <body>
   <header class="site-header">
     <nav class="navbar container"><a class="brand" href="index.html">Madrasah Aliyah Kejuruan Didaw</a><button
-        class="menu-toggle" type="button">☰</button>
+        class="menu-toggle" type="button" aria-label="Buka menu">☰</button>
       <ul class="nav-menu">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="profil.html">Profil</a></li>
@@ -31,14 +30,13 @@
     <section class="page-header">
       <div class="container">
         <h1>Kontak Kami</h1>
-        <p>Silahkan hubungi kami Melalui kontak ini</p>
+        <p>Silakan hubungi kami melalui informasi kontak atau formulir di bawah ini.</p>
       </div>
     </section>
     <section class="section container two-column">
       <div>
-        <h2></h2>
-        <p><strong>Alamat:</strong> Jl. Dr.Ir.H Soekarno No.628, Gunung Anyar Kec. Gunung Anyar, Surabaya, Jawa Timur
-        </p>
+        <h2>Informasi Kontak</h2>
+        <p><strong>Alamat:</strong> Jl. Dr. Ir. H. Soekarno No. 628, Kec. Gunung Anyar, Surabaya, Jawa Timur</p>
         <p><strong>Telepon:</strong> 08193456890</p>
         <p><strong>Email:</strong> makdidaw@gmail.com</p>
         <p><strong>Jam layanan:</strong> 07.00-17.00 WIB</p>
@@ -52,19 +50,22 @@
         </div>
       </div>
       <form class="form-card" id="contact-form">
-        <h2>ISI FORMULIR</h2><label for="contact-name">NAMA</label><input id="contact-name" type="text"
-          placeholder="Masukkan nama Anda" required><label for="contact-email">EMAIL</label><input id="contact-email"
-          type="email" placeholder="contoh@email.com" required><label for="contact-message">MASUKAN
-          PESAN</label><textarea id="contact-message" rows="6" placeholder="Tuliskan pesan atau pertanyaan Anda..."
-          required></textarea><button class="button" type="submit">Kirim</button>
+        <h2>Kirim Pesan</h2>
+        <label for="contact-name">Nama Lengkap</label>
+        <input id="contact-name" name="name" type="text" placeholder="Masukkan nama lengkap" required>
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" placeholder="contoh@email.com" required>
+        <label for="contact-message">Pesan</label>
+        <textarea id="contact-message" name="message" rows="6" placeholder="Tuliskan pesan atau pertanyaan Anda..."
+          required></textarea>
+        <button class="button" type="submit">Kirim Pesan</button>
         <p id="contact-message-status" role="status"></p>
       </form>
-      </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Madrasah Aliyah Kejuruan DIDAW. Seluruh hak cipta dilindungi.(hanya untuk tugas literasi digital)</p>
+      <p>© 2026 MAK Didaw. Semua hak dilindungi. Dibuat untuk tugas Literasi Digital</p>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
