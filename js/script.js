@@ -140,7 +140,7 @@ const contactForm = document.querySelector('#contact-form');
 if (contactForm) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    document.querySelector('#contact-message-status').textContent = '[ISI PESAN BERHASIL KONTAK]';
+    document.querySelector('#contact-message-status').textContent = 'Terima kasih, pesan Anda telah terkirim. Tim MAK Didaw akan segera menghubungi Anda.';
     contactForm.reset();
   });
 }
