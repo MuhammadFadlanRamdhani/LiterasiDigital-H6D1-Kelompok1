@@ -12,6 +12,39 @@
       from { opacity: 0; }
       to { opacity: 1; }
     }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalCardIn {
+      from { opacity: 0; transform: translateY(12px) scale(.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes faqReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 50;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      pointer-events: none;
+    }
 
     .breadcrumb {
       display: flex;
@@ -42,6 +75,12 @@
       box-shadow: var(--shadow);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(22, 163, 74, .5);
+      box-shadow: 0 22px 45px rgba(20, 83, 45, .18);
     }
     .stat-value {
       display: block;
@@ -60,56 +99,60 @@
     .quick-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: .55rem;
-      margin-top: 1.4rem;
+      gap: .5rem;
+      margin-top: 1.35rem;
       position: relative;
       z-index: 1;
     }
     .quick-nav a {
-      padding: .42rem .9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .42rem .85rem;
       border-radius: 999px;
-      border: 1px solid rgba(20, 83, 45, .2);
-      background: rgba(255, 255, 255, .68);
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(20, 83, 45, .18);
       color: var(--primary);
-      font-size: .85rem;
+      font-size: .84rem;
       font-weight: 700;
       transition: .2s ease;
     }
     .quick-nav a:hover {
       background: var(--primary);
       color: #ffffff;
+      transform: translateY(-2px);
     }
 
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
       justify-content: space-between;
+      align-items: flex-end;
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
     .section-subtitle {
-      max-width: 680px;
       color: var(--muted);
-      margin-top: .35rem;
+      max-width: 680px;
+      font-size: .96rem;
     }
 
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: .6rem;
-      margin-bottom: 1.75rem;
+      gap: .55rem;
+      margin-bottom: 1.5rem;
     }
     .filter-btn {
       border: 1px solid var(--border);
       background: var(--glass);
       color: var(--text);
-      padding: .55rem 1.05rem;
+      padding: .55rem 1rem;
       border-radius: 999px;
-      cursor: pointer;
       font: inherit;
-      font-size: .92rem;
+      font-size: .9rem;
       font-weight: 600;
+      cursor: pointer;
       backdrop-filter: blur(12px);
       transition: .2s ease;
     }
@@ -117,15 +160,18 @@
     .filter-btn.active {
       background: linear-gradient(135deg, rgba(20, 83, 45, .92), rgba(22, 163, 74, .82));
       color: #ffffff;
-      border-color: rgba(255, 255, 255, .75);
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(20, 83, 45, .2);
     }
 
     .program-card {
       display: flex;
       flex-direction: column;
-      gap: .68rem;
+      gap: .6rem;
     }
     .program-card[hidden] { display: none; }
+    .program-card.is-entering { animation: cardPop .32s ease both; }
     .program-card h2 { margin: .2rem 0 0; font-size: 1.26rem; }
     .program-card h3 { margin: .3rem 0 .1rem; font-size: .98rem; }
     .program-card ul { display: grid; gap: .28rem; font-size: .92rem; }
@@ -133,12 +179,21 @@
     .program-visual {
       height: 185px;
       border-radius: .85rem;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(220, 252, 231, .75), rgba(207, 250, 254, .65));
       overflow: hidden;
     }
-    .program-visual .image-placeholder {
-      min-height: 100%;
+    .program-visual img {
+      width: 100%;
       height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
     }
+    .program-card:hover .program-visual img {
+      transform: scale(1.04);
+    }
+
     .program-meta {
       display: flex;
       flex-wrap: wrap;
@@ -177,6 +232,7 @@
       color: var(--primary);
       text-align: center;
     }
+
     .card-info-line {
       font-size: .87rem;
       color: var(--text);
@@ -201,8 +257,17 @@
       border: 1px solid rgba(20, 83, 45, .15);
       color: var(--text);
       font-weight: 600;
+      transition: transform .2s ease, border-color .2s ease;
     }
-    .program-prospect { font-size: .89rem; color: var(--text); }
+    .chip:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: var(--secondary);
+    }
+
+    .program-prospect {
+      font-size: .89rem;
+      color: var(--text);
+    }
     .card-actions {
       margin-top: auto;
       padding-top: .5rem;
@@ -228,6 +293,7 @@
     .detail-btn:hover {
       background: var(--primary);
       color: #ffffff;
+      transform: translateY(-2px);
     }
     .program-link {
       display: inline-flex;
@@ -237,7 +303,12 @@
       font-size: .88rem;
       color: var(--primary);
     }
+    .program-link .arrow {
+      display: inline-block;
+      transition: transform .2s ease;
+    }
     .program-link:hover { text-decoration: underline; }
+    .program-link:hover .arrow { transform: translateX(4px); }
 
     .table-wrap {
       overflow-x: auto;
@@ -267,11 +338,32 @@
       font-weight: 700;
     }
     .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table tbody tr:hover { background: rgba(134, 239, 172, .16); }
 
     .facility-card {
       display: flex;
       flex-direction: column;
       gap: .55rem;
+    }
+    .facility-photo,
+    .award-photo {
+      height: 165px;
+      border-radius: .75rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: .25rem;
+    }
+    .facility-photo img,
+    .award-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
+    }
+    .facility-card:hover .facility-photo img,
+    .award-card:hover .award-photo img {
+      transform: scale(1.04);
     }
     .facility-top {
       display: flex;
@@ -282,23 +374,27 @@
     .facility-icon {
       width: 44px;
       height: 44px;
-      border-radius: .75rem;
+      border-radius: .8rem;
+      background: linear-gradient(135deg, rgba(220, 252, 231, .9), rgba(134, 239, 172, .55));
+      border: 1px solid rgba(22, 163, 74, .28);
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(220, 252, 231, .9), rgba(207, 250, 254, .8));
-      border: 1px solid rgba(22, 163, 74, .25);
       color: var(--primary);
       flex-shrink: 0;
+      transition: transform .25s ease;
+    }
+    .facility-card:hover .facility-icon {
+      transform: scale(1.08) rotate(-4deg);
     }
     .facility-icon svg { width: 24px; height: 24px; }
     .facility-meta {
       font-size: .78rem;
       font-weight: 700;
-      color: var(--primary);
-      background: rgba(22, 163, 74, .12);
-      padding: .25rem .6rem;
+      padding: .26rem .65rem;
       border-radius: 999px;
-      border: 1px solid rgba(22, 163, 74, .2);
+      background: rgba(22, 163, 74, .14);
+      color: var(--primary);
+      border: 1px solid rgba(22, 163, 74, .25);
     }
     .facility-card h3 { margin: .15rem 0 0; font-size: 1.08rem; }
     .facility-card ul { font-size: .89rem; display: grid; gap: .25rem; color: var(--text); }
@@ -306,35 +402,230 @@
     .roadmap-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.1rem;
+      gap: 1.25rem;
     }
     .step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: .7rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: .95rem;
+      margin-bottom: .15rem;
+      transition: transform .25s ease;
+    }
+    .step-card:hover .step-number {
+      transform: scale(1.08) rotate(-4deg);
+    }
+    .step-stat {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: .28rem .68rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, .14);
+      border: 1px solid rgba(22, 163, 74, .28);
+      color: var(--primary);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .award-card {
       display: flex;
       flex-direction: column;
       gap: .5rem;
-      position: relative;
     }
-    .step-number {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
+    .award-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+    }
+    .award-badge {
+      font-size: .77rem;
       font-weight: 800;
-      font-size: .95rem;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: .24rem .65rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(20, 83, 45, .9), rgba(22, 163, 74, .85));
       color: #ffffff;
+      transition: transform .22s ease;
     }
-    .step-stat {
-      margin-top: auto;
-      padding: .4rem .6rem;
-      border-radius: .55rem;
-      font-size: .8rem;
+    .award-card:hover .award-badge {
+      transform: scale(1.04);
+    }
+    .award-card h3 { margin: .15rem 0 0; font-size: 1.05rem; }
+    .award-card p { font-size: .91rem; }
+
+    .partner-block { margin-bottom: 2.5rem; }
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: .85rem;
+    }
+    .partner-pill {
+      padding: .55rem .95rem;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(20, 83, 45, .08);
+      font-size: .88rem;
       font-weight: 700;
       color: var(--primary);
-      background: rgba(22, 163, 74, .12);
-      border: 1px solid rgba(22, 163, 74, .22);
-      width: fit-content;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .partner-pill:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: var(--secondary);
+    }
+
+    .testimonial-block { margin-bottom: 2.75rem; }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.15rem;
+    }
+    .testimonial-card {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .testimonial-quote {
+      font-size: .93rem;
+      color: var(--text);
+      font-style: italic;
+    }
+    .testimonial-author {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding-top: .5rem;
+      border-top: 1px solid rgba(20, 83, 45, .1);
+    }
+    .avatar-photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--secondary);
+      flex-shrink: 0;
+    }
+    .modal-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: .85rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .author-name {
+      display: block;
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--primary);
+    }
+    .author-role {
+      display: block;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: .85rem;
+      margin-bottom: 2.5rem;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: .9rem;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: .95rem 1.15rem;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p {
+      margin-top: .7rem;
+      color: var(--text);
+      font-size: .94rem;
+    }
+    .faq-item[open] p {
+      animation: faqReveal .25s ease both;
+    }
+
+    .cta-box {
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 1.75rem;
+      background: linear-gradient(125deg, rgba(220, 252, 231, .85), rgba(207, 250, 254, .75));
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .cta-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(22, 163, 74, .5);
+      box-shadow: 0 24px 55px rgba(20, 83, 45, .2);
+    }
+    .cta-box h2 { margin-bottom: .35rem; }
+    .cta-box p { color: var(--text); max-width: 600px; }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      flex-shrink: 0;
+    }
+    .button-outline {
+      display: inline-block;
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      color: var(--primary);
+      padding: .75rem 1.2rem;
+      font: inherit;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+    .button-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-3px);
     }
 
     .modal-backdrop[hidden] { display: none; }
@@ -351,6 +642,7 @@
       display: grid;
       place-items: center;
       padding: 1rem;
+      animation: modalBackdropIn .22s ease both;
     }
     .modal-card {
       width: min(760px, 100%);
@@ -363,6 +655,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
       padding: 1.5rem;
       position: relative;
+      animation: modalCardIn .28s cubic-bezier(.22, 1, .36, 1) both;
     }
     .modal-header {
       display: flex;
@@ -387,9 +680,19 @@
       display: grid;
       place-items: center;
     }
-    .modal-close:hover { background: var(--primary); color: #ffffff; }
-    .modal-meta { font-size: .88rem; color: var(--muted); margin-top: .25rem; }
-    .modal-desc { font-size: .95rem; margin-bottom: 1.1rem; }
+    .modal-close:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .modal-meta {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-top: .25rem;
+    }
+    .modal-desc {
+      font-size: .95rem;
+      margin-bottom: 1.1rem;
+    }
     .modal-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -402,8 +705,16 @@
       background: rgba(240, 253, 244, .8);
       border: 1px solid rgba(22, 163, 74, .22);
     }
-    .modal-box h4 { color: var(--primary); margin-bottom: .5rem; font-size: .96rem; }
-    .modal-box ul { display: grid; gap: .35rem; font-size: .88rem; }
+    .modal-box h4 {
+      color: var(--primary);
+      margin-bottom: .5rem;
+      font-size: .96rem;
+    }
+    .modal-box ul {
+      display: grid;
+      gap: .35rem;
+      font-size: .88rem;
+    }
     .modal-footer {
       display: flex;
       flex-wrap: wrap;
@@ -419,7 +730,13 @@
       border-color: rgba(74, 222, 128, .28);
       color: var(--primary);
     }
-    body.dark .quick-nav a:hover { background: var(--secondary); color: #0b1a12; }
+    body.dark .quick-nav a:hover {
+      background: var(--secondary);
+      color: #0b1a12;
+    }
+    body.dark .program-visual {
+      background: linear-gradient(145deg, rgba(20, 65, 39, .62), rgba(15, 62, 65, .58));
+    }
     body.dark .badge,
     body.dark .step-stat,
     body.dark .facility-meta {
@@ -443,7 +760,10 @@
       background: rgba(15, 23, 18, .75);
       border-color: rgba(255, 255, 255, .14);
     }
-    body.dark .card-actions { border-top-color: rgba(255, 255, 255, .12); }
+    body.dark .card-actions,
+    body.dark .testimonial-author {
+      border-top-color: rgba(255, 255, 255, .12);
+    }
     body.dark .detail-btn {
       background: rgba(15, 23, 18, .72);
       border-color: var(--primary);
@@ -454,12 +774,39 @@
       border-color: var(--secondary);
       color: #0b1a12;
     }
-    body.dark .compare-table thead th { background: rgba(74, 222, 128, .12); }
+    body.dark .facility-icon {
+      background: linear-gradient(135deg, rgba(20, 65, 39, .8), rgba(15, 62, 65, .7));
+      border-color: rgba(74, 222, 128, .3);
+    }
+    body.dark .award-badge {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+    body.dark .compare-table thead th {
+      background: rgba(74, 222, 128, .12);
+    }
     body.dark .compare-table th,
-    body.dark .compare-table td { border-bottom-color: rgba(255, 255, 255, .1); }
+    body.dark .compare-table td {
+      border-bottom-color: rgba(255, 255, 255, .1);
+    }
+    body.dark .compare-table tbody tr:hover {
+      background: rgba(74, 222, 128, .08);
+    }
     body.dark .filter-btn.active {
       background: linear-gradient(135deg, #16a34a, #15803d);
       color: #ffffff;
+    }
+    body.dark .cta-box {
+      background: linear-gradient(125deg, rgba(20, 65, 39, .78), rgba(15, 62, 65, .72));
+    }
+    body.dark .button-outline {
+      background: rgba(15, 23, 18, .65);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    body.dark .button-outline:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #0b1a12;
     }
     body.dark .modal-card {
       background: #132119;
@@ -467,7 +814,9 @@
       border-color: rgba(255, 255, 255, .18);
     }
     body.dark .modal-header,
-    body.dark .modal-footer { border-color: rgba(255, 255, 255, .14); }
+    body.dark .modal-footer {
+      border-color: rgba(255, 255, 255, .14);
+    }
     body.dark .modal-box {
       background: rgba(20, 38, 28, .85);
       border-color: rgba(74, 222, 128, .25);
@@ -478,21 +827,172 @@
       color: var(--primary);
     }
 
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 1.5rem;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 2.25rem;
+    }
+    .quiz-card h3 {
+      color: var(--primary);
+      margin: .2rem 0 .35rem;
+      font-size: 1.2rem;
+    }
+    .quiz-prompt {
+      font-weight: 700;
+      color: var(--text);
+      margin: 1rem 0 .65rem;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+    }
+    .quiz-options.is-two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .quiz-btn {
+      text-align: left;
+      border: 1px solid rgba(20, 83, 45, .2);
+      border-radius: .85rem;
+      background: rgba(255, 255, 255, .75);
+      color: var(--text);
+      padding: .85rem 1rem;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .quiz-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+      background: rgba(220, 252, 231, .8);
+      color: var(--primary);
+    }
+    .quiz-result[hidden] { display: none; }
+    .quiz-result {
+      margin-top: 1rem;
+      padding: 1.1rem 1.2rem;
+      border-radius: .95rem;
+      background: linear-gradient(135deg, rgba(220, 252, 231, .8), rgba(207, 250, 254, .7));
+      border: 1px solid rgba(22, 163, 74, .32);
+      animation: faqReveal .25s ease both;
+    }
+    .quiz-result-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: .35rem 0;
+    }
+    .quiz-result-reason {
+      font-size: .93rem;
+      color: var(--text);
+      margin-bottom: .9rem;
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      align-items: center;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(20, 83, 45, .92), rgba(22, 163, 74, .88));
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(20, 83, 45, .28);
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+    }
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      transform: translateY(-3px);
+    }
+
+    body.dark .quiz-btn {
+      background: rgba(15, 23, 18, .72);
+      border-color: rgba(255, 255, 255, .16);
+      color: var(--text);
+    }
+    body.dark .quiz-btn:hover {
+      background: rgba(20, 65, 39, .78);
+      border-color: var(--secondary);
+      color: var(--primary);
+    }
+    body.dark .quiz-result {
+      background: linear-gradient(135deg, rgba(20, 65, 39, .78), rgba(15, 62, 65, .72));
+      border-color: rgba(74, 222, 128, .35);
+    }
+    body.dark .back-to-top {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: rgba(134, 239, 172, .45);
+    }
+
     @media (max-width: 900px) {
       .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 800px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-box { flex-direction: column; align-items: flex-start; }
       .modal-grid { grid-template-columns: 1fr; }
+      .quiz-options,
+      .quiz-options.is-two { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .stats-grid,
       .roadmap-grid,
       .card-metrics { grid-template-columns: 1fr; }
+      .back-to-top { right: .85rem; bottom: .85rem; width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .program-card.is-entering,
+      .modal-backdrop,
+      .modal-card,
+      .faq-item[open] p,
+      .quiz-result { animation: none !important; }
+      .stat-card,
+      .program-visual img,
+      .facility-photo img,
+      .award-photo img,
+      .chip,
+      .partner-pill,
+      .facility-icon,
+      .step-number,
+      .award-badge,
+      .program-link .arrow,
+      .cta-box,
+      .quiz-btn,
+      .back-to-top { transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="navbar container">
       <a class="brand" href="index.html">Madrasah Aliyah Kejuruan DIDAW</a>
@@ -510,7 +1010,7 @@
   </header>
 
   <main>
-<section class="page-header">
+    <section class="page-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Beranda</a>
@@ -523,27 +1023,27 @@
 
         <div class="stats-grid" aria-label="Ringkasan statistik program keahlian">
           <div class="stat-card">
-            <span class="stat-value">6</span>
+            <span class="stat-value" data-count="6">6</span>
             <span class="stat-label">Jurusan Keahlian Aktif</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">70 : 30</span>
+            <span class="stat-value" data-count="70" data-suffix=" : 30">70 : 30</span>
             <span class="stat-label">Perbandingan Praktik &amp; Teori</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">35+</span>
+            <span class="stat-value" data-count="35" data-suffix="+">35+</span>
             <span class="stat-label">Perusahaan &amp; Lembaga Mitra PKL</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">95%</span>
+            <span class="stat-value" data-count="95" data-suffix="%">95%</span>
             <span class="stat-label">Alumni Bekerja, Kuliah, &amp; Usaha</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">12</span>
+            <span class="stat-value" data-count="12">12</span>
             <span class="stat-label">Ruang Laboratorium &amp; Studio</span>
           </div>
           <div class="stat-card">
-            <span class="stat-value">1.250+</span>
+            <span class="stat-value" data-count="1250" data-format="id" data-suffix="+">1.250+</span>
             <span class="stat-label">Lulusan Tersebar di Industri &amp; Kampus</span>
           </div>
         </div>
@@ -553,6 +1053,10 @@
           <a href="#perbandingan">Perbandingan</a>
           <a href="#fasilitas">Fasilitas Lab</a>
           <a href="#roadmap">Roadmap 4 Tahap</a>
+          <a href="#prestasi">Prestasi &amp; Karya</a>
+          <a href="#mitra">Mitra &amp; Testimoni</a>
+          <a href="#faq">FAQ</a>
+          <a href="#cocok-minat">Cek Minat</a>
         </nav>
       </div>
     </section>
@@ -576,7 +1080,7 @@
       <div class="card-grid">
         <article class="card program-card" data-category="teknologi">
           <div class="program-visual">
-            <div class="image-placeholder">[Ilustrasi Lab RPL · Coding & Aplikasi]</div>
+            <img src="images/program-keahlian/utama/rpl.jpeg" alt="Suasana praktik coding di Lab Rekayasa Perangkat Lunak MAK DIDAW" loading="lazy">
           </div>
           <div class="program-meta">
             <span class="badge badge-code">RPL</span>
@@ -615,7 +1119,7 @@
 
         <article class="card program-card" data-category="teknologi">
           <div class="program-visual">
-            <div class="image-placeholder">[Ilustrasi Lab TKJ · Jaringan & Server]</div>
+            <img src="images/program-keahlian/utama/tkj.jpeg" alt="Praktik konfigurasi jaringan dan server di Lab TKJ MAK DIDAW" loading="lazy">
           </div>
           <div class="program-meta">
             <span class="badge badge-code">TKJ</span>
@@ -654,7 +1158,7 @@
 
         <article class="card program-card" data-category="kreatif">
           <div class="program-visual">
-            <div class="image-placeholder">[Ilustrasi Studio DKV · Desain & Fotografi]</div>
+            <img src="images/program-keahlian/utama/dkv.jpeg" alt="Kegiatan desain grafis di Studio DKV MAK DIDAW" loading="lazy">
           </div>
           <div class="program-meta">
             <span class="badge badge-code">DKV</span>
@@ -693,7 +1197,7 @@
 
         <article class="card program-card" data-category="kreatif">
           <div class="program-visual">
-            <div class="image-placeholder">[Ilustrasi Studio BCF · Kamera & Editing]</div>
+            <img src="images/program-keahlian/utama/bcf.jpeg" alt="Praktik kamera dan produksi siaran di Studio BCF MAK DIDAW" loading="lazy">
           </div>
           <div class="program-meta">
             <span class="badge badge-code">BCF</span>
@@ -732,7 +1236,7 @@
 
         <article class="card program-card" data-category="bisnis">
           <div class="program-visual">
-            <div class="image-placeholder">[Ilustrasi Mini Bank · Bisnis & Akuntansi Syariah]</div>
+            <img src="images/program-keahlian/utama/bdas.jpeg" alt="Praktik pembukuan dan bisnis digital di Unit BDAS MAK DIDAW" loading="lazy">
           </div>
           <div class="program-meta">
             <span class="badge badge-code">BDAS</span>
@@ -771,7 +1275,7 @@
 
         <article class="card program-card" data-category="bisnis">
           <div class="program-visual">
-            <div class="image-placeholder">[Ilustrasi Mini Hotel · Layanan & Wisata Halal]</div>
+            <img src="images/program-keahlian/utama/pph.jpeg" alt="Praktik layanan tamu di Lab Mini Hotel PPH MAK DIDAW" loading="lazy">
           </div>
           <div class="program-meta">
             <span class="badge badge-code">PPH</span>
@@ -895,7 +1399,9 @@
       </div>
       <div class="card-grid">
         <article class="card facility-card">
-          <div class="image-placeholder">[Foto Lab Pemrograman & Cloud]</div>
+          <div class="facility-photo">
+            <img src="images/program-keahlian/fasilitas/rpl.jpeg" alt="Interior Lab Pemrograman dan Cloud MAK DIDAW" loading="lazy">
+          </div>
           <div class="facility-top">
             <div class="facility-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -914,7 +1420,9 @@
         </article>
 
         <article class="card facility-card">
-          <div class="image-placeholder">[Foto Lab Jaringan MikroTik & Cisco]</div>
+          <div class="facility-photo">
+            <img src="images/program-keahlian/fasilitas/tkj.jpeg" alt="Interior Lab Jaringan MikroTik dan Cisco MAK DIDAW" loading="lazy">
+          </div>
           <div class="facility-top">
             <div class="facility-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -934,7 +1442,9 @@
         </article>
 
         <article class="card facility-card">
-          <div class="image-placeholder">[Foto Studio Desain Grafis & Fotografi]</div>
+          <div class="facility-photo">
+            <img src="images/program-keahlian/fasilitas/dkv.jpeg" alt="Interior Studio Desain Grafis dan Fotografi MAK DIDAW" loading="lazy">
+          </div>
           <div class="facility-top">
             <div class="facility-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -954,7 +1464,9 @@
         </article>
 
         <article class="card facility-card">
-          <div class="image-placeholder">[Foto Studio Broadcast, Film & Podcast]</div>
+          <div class="facility-photo">
+            <img src="images/program-keahlian/fasilitas/bcf.jpeg" alt="Interior Studio Broadcast, Film, dan Podcast MAK DIDAW" loading="lazy">
+          </div>
           <div class="facility-top">
             <div class="facility-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -973,7 +1485,9 @@
         </article>
 
         <article class="card facility-card">
-          <div class="image-placeholder">[Foto Mini Bank Syariah & Bisnis Center]</div>
+          <div class="facility-photo">
+            <img src="images/program-keahlian/fasilitas/bdas.jpeg" alt="Interior Mini Bank Syariah dan Bisnis Center MAK DIDAW" loading="lazy">
+          </div>
           <div class="facility-top">
             <div class="facility-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -991,7 +1505,9 @@
         </article>
 
         <article class="card facility-card">
-          <div class="image-placeholder">[Foto Mini Hotel & Ruang Simulasi Tour]</div>
+          <div class="facility-photo">
+            <img src="images/program-keahlian/fasilitas/pph.jpeg" alt="Interior Mini Hotel dan Ruang Simulasi Tour MAK DIDAW" loading="lazy">
+          </div>
           <div class="facility-top">
             <div class="facility-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1049,6 +1565,246 @@
         </div>
       </div>
     </section>
+
+    <section id="prestasi" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catatan Prestasi</p>
+          <h2>Prestasi LKS &amp; Karya Siswa</h2>
+          <p class="section-subtitle">Beberapa capaian lomba kejuruan (LKS) dan hasil karya terapan yang dikerjakan langsung oleh siswa MAK DIDAW dari keenam jurusan.</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="card award-card">
+          <div class="award-photo">
+            <img src="images/program-keahlian/prestasi/rpl.jpeg" alt="Piala Juara 1 LKS Provinsi 2025 jurusan RPL" loading="lazy">
+          </div>
+          <div class="award-top">
+            <span class="award-badge">Juara 1 LKS Provinsi 2025</span>
+            <span class="badge badge-code">RPL</span>
+          </div>
+          <h3>Aplikasi Pencatatan Zakat &amp; Infak</h3>
+          <p>Siswa RPL membangun situs pencatatan zakat dengan laporan yang jelas dan mudah diperiksa, kini dipakai untuk latihan pengelolaan di 12 unit lokal.</p>
+        </article>
+
+        <article class="card award-card">
+          <div class="award-photo">
+            <img src="images/program-keahlian/prestasi/tkj.jpeg" alt="Medali Juara 2 LKS Nasional 2025 jurusan TKJ" loading="lazy">
+          </div>
+          <div class="award-top">
+            <span class="award-badge">Juara 2 LKS Nasional 2025</span>
+            <span class="badge badge-code">TKJ</span>
+          </div>
+          <h3>Pengaturan Jaringan &amp; Server Linux</h3>
+          <p>Perwakilan TKJ meraih peringkat kedua cabang IT Network System Administration lewat pengaturan server cadangan dan penyaringan keamanan jaringan.</p>
+        </article>
+
+        <article class="card award-card">
+          <div class="award-photo">
+            <img src="images/program-keahlian/prestasi/dkv.jpeg" alt="Piala Juara 1 Desain Kemasan 2025 jurusan DKV" loading="lazy">
+          </div>
+          <div class="award-top">
+            <span class="award-badge">Juara 1 Desain Kemasan 2025</span>
+            <span class="badge badge-code">DKV</span>
+          </div>
+          <h3>Pembaruan Kemasan 15 Produk UMKM</h3>
+          <p>Siswa DKV membantu 15 pelaku usaha makanan rumahan merapikan logo, label komposisi yang jujur, dan foto produk untuk katalog jualan.</p>
+        </article>
+
+        <article class="card award-card">
+          <div class="award-photo">
+            <img src="images/program-keahlian/prestasi/bcf.jpeg" alt="Penghargaan Film Dokumenter Terbaik 2026 jurusan BCF" loading="lazy">
+          </div>
+          <div class="award-top">
+            <span class="award-badge">Film Dokumenter Terbaik 2026</span>
+            <span class="badge badge-code">BCF</span>
+          </div>
+          <h3>Dokumenter "Jejak Karya Santri Vokasi"</h3>
+          <p>Film dokumenter berdurasi 18 menit hasil liputan siswa BCF meraih penghargaan utama di Festival Film Pelajar tingkat daerah.</p>
+        </article>
+
+        <article class="card award-card">
+          <div class="award-photo">
+            <img src="images/program-keahlian/prestasi/bdas.jpeg" alt="Piala Juara 1 Olimpiade Akuntansi 2025 jurusan BDAS" loading="lazy">
+          </div>
+          <div class="award-top">
+            <span class="award-badge">Juara 1 Olimpiade Akuntansi 2025</span>
+            <span class="badge badge-code">BDAS</span>
+          </div>
+          <h3>Pembukuan Rapi Koperasi Sekolah</h3>
+          <p>Tim BDAS menyusun laporan kas masuk-keluar koperasi madrasah secara tertib serta ikut mengelola penjualan produk siswa di toko daring.</p>
+        </article>
+
+        <article class="card award-card">
+          <div class="award-photo">
+            <img src="images/program-keahlian/prestasi/pph.jpeg" alt="Dokumentasi Finalis LKS Hospitality 2026 jurusan PPH" loading="lazy">
+          </div>
+          <div class="award-top">
+            <span class="award-badge">Finalis LKS Hospitality 2026</span>
+            <span class="badge badge-code">PPH</span>
+          </div>
+          <h3>Layanan Meja Depan Dua Bahasa</h3>
+          <p>Siswa PPH mempraktikkan penerimaan tamu dalam Bahasa Inggris dan Bahasa Arab lengkap dengan penyusunan rencana wisata edukasi yang terperinci.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mitra" class="section section-muted">
+      <div class="container">
+        <div class="partner-block">
+          <p class="eyebrow">Jejaring Industri</p>
+          <h2>12 Mitra Dunia Usaha &amp; Industri (DU/DI)</h2>
+          <p class="section-subtitle">Sekolah bekerja sama dengan perusahaan teknologi, studio kreatif, lembaga keuangan syariah, serta perhotelan untuk tempat PKL, kelas tamu praktisi, dan penyaluran kerja:</p>
+          <div class="partner-list">
+            <span class="partner-pill">PT Nusantara Kode Digital</span>
+            <span class="partner-pill">CloudIndo Tech</span>
+            <span class="partner-pill">Jaringan Mandiri Fiber</span>
+            <span class="partner-pill">Studio Aksara Kreatif</span>
+            <span class="partner-pill">Didaw Media Production</span>
+            <span class="partner-pill">Layar Nusantara Pictures</span>
+            <span class="partner-pill">BMT Amanah Sejahtera</span>
+            <span class="partner-pill">Koperasi Syariah Mandiri</span>
+            <span class="partner-pill">Bank Wakaf Mikro Insani</span>
+            <span class="partner-pill">Hotel Syariah Graha Madani</span>
+            <span class="partner-pill">Al-Falah Halal Travel</span>
+            <span class="partner-pill">Ritel Digital Nusantara</span>
+          </div>
+        </div>
+
+        <div class="testimonial-block">
+          <p class="eyebrow">Tanggapan Alumni, Orang Tua, &amp; Mitra</p>
+          <h2>Cerita Pengalaman Selama Belajar &amp; Bekerja</h2>
+          <div class="testimonial-grid">
+            <article class="card testimonial-card">
+              <p class="testimonial-quote">"Dari kelas X kami dibiasakan membuat tugas web sendiri dan pakai Git secara tertib. Waktu masuk PKL di kantor IT, alur kerjanya sudah tidak asing lagi."</p>
+              <div class="testimonial-author">
+                <img class="avatar-photo" src="images/program-keahlian/profil/rizky.jpeg" alt="Foto Rizky Firmansyah" loading="lazy">
+                <div>
+                  <span class="author-name">Rizky Firmansyah</span>
+                  <span class="author-role">Alumni RPL 2024 · Junior Web Developer</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <p class="testimonial-quote">"Siswa PKL dari jurusan DKV dan Broadcasting MAK DIDAW cepat paham arahan kerja, jujur menjaga tenggat waktu, dan rapi saat menyerahkan file desain."</p>
+              <div class="testimonial-author">
+                <img class="avatar-photo" src="images/program-keahlian/profil/hendra.jpeg" alt="Foto Hendra Nugroho" loading="lazy">
+                <div>
+                  <span class="author-name">Hendra Nugroho</span>
+                  <span class="author-role">Pembimbing PKL · Studio Aksara Kreatif</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <p class="testimonial-quote">"Pelajaran akuntansi syariah dan pemasaran daring di sekolah sangat kepakai. Sekarang saya bisa bantu mencatat pembukuan usaha keluarga sambil kuliah."</p>
+              <div class="testimonial-author">
+                <img class="avatar-photo" src="images/program-keahlian/profil/aulia.jpeg" alt="Foto Aulia Zahra" loading="lazy">
+                <div>
+                  <span class="author-name">Aulia Zahra</span>
+                  <span class="author-role">Alumni BDAS 2025 · Mahasiswa Ekonomi Syariah</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <p class="testimonial-quote">"Yang paling saya rasakan sebagai orang tua, anak saya jadi lebih disiplin dan terbuka kalau diajak bicara. Laporan perkembangan belajarnya juga disampaikan jelas oleh wali kelas."</p>
+              <div class="testimonial-author">
+                <img class="avatar-photo" src="images/program-keahlian/profil/sri.jpeg" alt="Foto Ibu Sri Rahayu" loading="lazy">
+                <div>
+                  <span class="author-name">Ibu Sri Rahayu</span>
+                  <span class="author-role">Orang Tua Siswa TKJ · Angkatan 2025</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <p class="testimonial-quote">"Saat praktik instalasi jaringan di lapangan, siswa TKJ MAK DIDAW teliti mengecek sambungan kabel dan berani mengaku kalau ada salah konfigurasi sebelum dites ulang."</p>
+              <div class="testimonial-author">
+                <img class="avatar-photo" src="images/program-keahlian/profil/danang.jpeg" alt="Foto Danang Wijaya" loading="lazy">
+                <div>
+                  <span class="author-name">Danang Wijaya</span>
+                  <span class="author-role">Teknisi Senior · Jaringan Mandiri Fiber</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <p class="testimonial-quote">"Pembiasaan sopan santun dan latihan Bahasa Inggris di kelas PPH bikin saya lebih tenang saat menghadapi tamu hotel maupun mengurus dokumen peserta perjalanan."</p>
+              <div class="testimonial-author">
+                <img class="avatar-photo" src="images/program-keahlian/profil/fajar.jpeg" alt="Foto M. Fajar Pratama" loading="lazy">
+                <div>
+                  <span class="author-name">M. Fajar Pratama</span>
+                  <span class="author-role">Alumni PPH 2024 · Staf Front Office</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="faq" class="section-head">
+          <div>
+            <p class="eyebrow">Tanya Jawab</p>
+            <h2>6 Pertanyaan yang Sering Ditanyakan</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>1. Apakah siswa baru harus sudah bisa coding, jaringan, atau desain sebelum masuk?</summary>
+            <p>Tidak perlu. Semua pelajaran jurusan di kelas X dimulai dari dasar, mulai dari pengenalan alat kerja, latihan logika sederhana, hingga praktik proyek bertahap sesuai kemampuan siswa.</p>
+          </details>
+          <details class="faq-item">
+            <summary>2. Bagaimana aturan Praktik Kerja Lapangan (PKL) 6 bulan di MAK DIDAW?</summary>
+            <p>Siswa kelas XI menjalani PKL selama 6 bulan penuh di perusahaan mitra yang sesuai dengan jurusannya. Selama PKL, ada guru pembimbing dan pemantauan laporan kegiatan secara rutin.</p>
+          </details>
+          <details class="faq-item">
+            <summary>3. Apakah lulusan MAK DIDAW tetap bisa kuliah ke PTN atau PTKIN?</summary>
+            <p>Bisa. Selain pelajaran kejuruan dan sertifikat praktik, siswa tetap belajar mata pelajaran umum serta agama dan mendapat bimbingan persiapan seleksi SNBP, SNBT, maupun SPAN-PTKIN.</p>
+          </details>
+          <details class="faq-item">
+            <summary>4. Apakah sekolah menyediakan komputer, kamera, dan ruang praktiknya?</summary>
+            <p>Ya. Siswa dapat memakai 12 ruang laboratorium dan studio yang sudah tersedia—mulai dari lab komputer, rak jaringan, studio foto dan film, loket mini bank syariah, sampai ruang simulasi hotel—pada jam praktik maupun kegiatan ekstrakurikuler.</p>
+          </details>
+          <details class="faq-item">
+            <summary>5. Sertifikat apa saja yang diperoleh siswa sebelum lulus?</summary>
+            <p>Sebelum lulus, siswa mengikuti Uji Kompetensi Keahlian (UKK) bersama penguji dari LSP/BNSP dan mitra usaha. Sertifikat diterbitkan sesuai hasil ujian praktik nyata, misalnya Programmer Junior, MTCNA MikroTik, Desain Grafis Muda, Video Editor, atau Akuntansi Syariah.</p>
+          </details>
+          <details class="faq-item">
+            <summary>6. Apakah ada keringanan biaya atau beasiswa untuk calon siswa baru?</summary>
+            <p>Ada jalur beasiswa prestasi akademik/lomba kejuruan dan jalur tahfidz Al-Qur'an minimal 3 juz. Besaran potongan biaya ditentukan secara terbuka oleh panitia PPDB setelah verifikasi berkas dan tes seleksi.</p>
+          </details>
+        </div>
+
+        <div id="cocok-minat" class="quiz-card">
+          <p class="eyebrow">Alat Bantu Pilih Jurusan</p>
+          <h3>Cek Kecocokan Minat (2 Langkah Singkat)</h3>
+          <p class="section-subtitle">Belum yakin memilih dari 6 jurusan di atas? Jawab dua pertanyaan singkat di bawah ini untuk melihat jurusan yang paling dekat dengan minatmu.</p>
+          <p id="quiz-question" class="quiz-prompt">1. Kegiatan apa yang paling kamu nikmati?</p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-result" class="quiz-result" hidden>
+            <span id="quiz-result-code" class="badge badge-code">RPL</span>
+            <p id="quiz-result-title" class="quiz-result-title"></p>
+            <p id="quiz-result-reason" class="quiz-result-reason"></p>
+            <div class="quiz-actions">
+              <button id="quiz-open-modal" class="detail-btn" type="button">Buka Silabus &amp; Lab</button>
+              <button id="quiz-reset" class="filter-btn" type="button">Ulangi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h2>Masih Bingung Memilih Jurusan?</h2>
+            <p>Lihat informasi pendaftaran siswa baru atau hubungi tim sekolah untuk bertanya langsung seputar pelajaran, biaya, dan jadwal kunjungan lab.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="pendaftaran.html">Daftar Sekarang</a>
+            <a class="button-outline" href="kontak.html">Tanya Pembimbing Jurusan</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="program-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
@@ -1061,6 +1817,7 @@
         </div>
         <button id="modal-close" class="modal-close" type="button" aria-label="Tutup detail jurusan">×</button>
       </div>
+      <img id="modal-photo" class="modal-photo" src="" alt="">
       <p id="modal-desc" class="modal-desc"></p>
       <div class="modal-grid">
         <div class="modal-box">
@@ -1089,10 +1846,86 @@
     </div>
   </footer>
 
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="js/script.js"></script>
   <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollProgressBar = document.querySelector('.scroll-progress');
+
+    function updateScrollProgress() {
+      if (!scrollProgressBar) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgressBar.style.transform = `scaleX(${progress})`;
+    }
+    updateScrollProgress();
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('.stat-value[data-count]').forEach((el) => {
+        const target = Number(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const formatId = el.dataset.format === 'id';
+        const duration = 900;
+        const start = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(target * eased);
+          const formatted = formatId ? current.toLocaleString('id-ID') : String(current);
+          el.textContent = formatted + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+
+      if (typeof gsap !== 'undefined') {
+        gsap.from('.stat-card', {
+          opacity: 0,
+          y: 16,
+          duration: .55,
+          stagger: .06,
+          ease: 'power2.out',
+          clearProps: 'transform'
+        });
+        gsap.from('.quick-nav a', {
+          opacity: 0,
+          y: 10,
+          duration: .45,
+          stagger: .04,
+          delay: .15,
+          ease: 'power2.out',
+          clearProps: 'transform'
+        });
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.from('.partner-pill', {
+            opacity: 0,
+            y: 12,
+            duration: .45,
+            stagger: .04,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: '.partner-list', start: 'top 88%', once: true }
+          });
+          gsap.from('.faq-item', {
+            opacity: 0,
+            y: 14,
+            duration: .45,
+            stagger: .06,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: '.faq-grid', start: 'top 88%', once: true }
+          });
+        }
+      }
+    }
+
     const filterButtons = document.querySelectorAll('.filter-btn');
     const programCards = document.querySelectorAll('.program-card');
 
@@ -1109,7 +1942,12 @@
             if (typeof gsap !== 'undefined') {
               gsap.set(card, { opacity: 1, clearProps: 'transform' });
             }
-                      }
+            if (!prefersReducedMotion) {
+              void card.offsetWidth;
+              card.classList.add('is-entering');
+              window.setTimeout(() => card.classList.remove('is-entering'), 350);
+            }
+          }
         });
 
         if (typeof ScrollTrigger !== 'undefined') {
@@ -1259,6 +2097,7 @@
     const modalTitle = document.getElementById('modal-title');
     const modalKaprog = document.getElementById('modal-kaprog');
     const modalDesc = document.getElementById('modal-desc');
+    const modalPhoto = document.getElementById('modal-photo');
     const modalCurriculum = document.getElementById('modal-curriculum');
     const modalLab = document.getElementById('modal-lab');
     const modalProjects = document.getElementById('modal-projects');
@@ -1272,6 +2111,8 @@
       modalCode.textContent = data.code;
       modalTitle.textContent = data.title;
       modalKaprog.textContent = data.kaprog;
+      modalPhoto.src = `images/program-keahlian/utama/${key}.jpeg`;
+      modalPhoto.alt = data.title;
       modalDesc.textContent = data.desc;
       modalStats.textContent = data.stats;
       modalCurriculum.innerHTML = data.curriculum.map((item) => `<li>${item}</li>`).join('');
@@ -1299,6 +2140,133 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !modal.hidden) closeProgramModal();
     });
+
+    const backToTopBtn = document.getElementById('back-to-top');
+    function updateBackToTop() {
+      if (!backToTopBtn) return;
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 400);
+    }
+    updateBackToTop();
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      });
+    }
+
+    const quizTracks = [
+      {
+        label: 'Mengotak-atik kode, logika, atau perangkat komputer',
+        choices: [
+          {
+            label: 'Bikin website & aplikasi',
+            key: 'rpl',
+            reason: 'Cocok untuk kamu yang suka memecahkan masalah lewat logika pemrograman dan ingin membangun situs web atau aplikasi yang berguna.'
+          },
+          {
+            label: 'Atur jaringan, server, & hardware',
+            key: 'tkj',
+            reason: 'Pas buat kamu yang senang merakit komputer, mengatur router, menyambung jaringan kabel/Wi-Fi, dan menjaga server tetap stabil.'
+          }
+        ]
+      },
+      {
+        label: 'Menggambar, motret, bikin video, atau edit konten',
+        choices: [
+          {
+            label: 'Desain logo, kemasan, & foto',
+            key: 'dkv',
+            reason: 'Sesuai jika kamu suka menata warna, tipografi, ilustrasi, serta menyampaikan informasi produk secara rapi lewat karya visual.'
+          },
+          {
+            label: 'Kamera, film pendek, & siaran',
+            key: 'bcf',
+            reason: 'Tepat jika kamu tertarik menulis naskah, memegang kamera, mengatur suara, dan mengedit tayangan film pendek atau siaran langsung.'
+          }
+        ]
+      },
+      {
+        label: 'Berhitung rapi, jualan online, atau melayani tamu',
+        choices: [
+          {
+            label: 'Pembukuan syariah & bisnis online',
+            key: 'bdas',
+            reason: 'Cocok bila kamu teliti mencatat keuangan, tertarik belajar akad muamalah syariah, dan ingin mengelola toko daring secara jujur.'
+          },
+          {
+            label: 'Perhotelan & wisata halal',
+            key: 'pph',
+            reason: 'Pas jika kamu ramah saat bertemu orang baru, rapi menjaga kenyamanan tempat, dan senang menyusun jadwal perjalanan wisata.'
+          }
+        ]
+      }
+    ];
+
+    const quizQuestionEl = document.getElementById('quiz-question');
+    const quizOptionsEl = document.getElementById('quiz-options');
+    const quizResultEl = document.getElementById('quiz-result');
+    const quizResultCodeEl = document.getElementById('quiz-result-code');
+    const quizResultTitleEl = document.getElementById('quiz-result-title');
+    const quizResultReasonEl = document.getElementById('quiz-result-reason');
+    const quizOpenModalBtn = document.getElementById('quiz-open-modal');
+    const quizResetBtn = document.getElementById('quiz-reset');
+    let recommendedProgramKey = 'rpl';
+
+    function renderQuizStepOne() {
+      if (!quizQuestionEl || !quizOptionsEl || !quizResultEl) return;
+      quizResultEl.hidden = true;
+      quizQuestionEl.textContent = '1. Kegiatan apa yang paling kamu nikmati?';
+      quizOptionsEl.classList.remove('is-two');
+      quizOptionsEl.innerHTML = '';
+      quizTracks.forEach((track, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-btn';
+        btn.textContent = track.label;
+        btn.addEventListener('click', () => renderQuizStepTwo(idx));
+        quizOptionsEl.appendChild(btn);
+      });
+    }
+
+    function renderQuizStepTwo(trackIndex) {
+      const track = quizTracks[trackIndex];
+      if (!track) return;
+      quizResultEl.hidden = true;
+      quizQuestionEl.textContent = '2. Mana yang lebih ingin kamu dalami?';
+      quizOptionsEl.classList.add('is-two');
+      quizOptionsEl.innerHTML = '';
+      track.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-btn';
+        btn.textContent = choice.label;
+        btn.addEventListener('click', () => showQuizResult(choice));
+        quizOptionsEl.appendChild(btn);
+      });
+    }
+
+    function showQuizResult(choice) {
+      const details = programDetails[choice.key];
+      if (!details) return;
+      recommendedProgramKey = choice.key;
+      quizResultCodeEl.textContent = details.code;
+      quizResultTitleEl.textContent = `Rekomendasi untukmu: ${details.title}`;
+      quizResultReasonEl.textContent = choice.reason;
+      quizResultEl.hidden = false;
+    }
+
+    if (quizOpenModalBtn) {
+      quizOpenModalBtn.addEventListener('click', () => {
+        openProgramModal(recommendedProgramKey, quizOpenModalBtn);
+      });
+    }
+    if (quizResetBtn) {
+      quizResetBtn.addEventListener('click', renderQuizStepOne);
+    }
+    renderQuizStepOne();
   </script>
 </body>
 </html>
